@@ -1,0 +1,4 @@
+const mongoose=require('mongoose');
+const questionSchema=new mongoose.Schema({role:{type:String,enum:['frontend','backend','fullstack','hr'],required:true,index:true},question:{type:String,required:true,trim:true},category:{type:String,required:true,trim:true,index:true},difficulty:{type:String,enum:['easy','medium','hard'],required:true,index:true},timeLimit:{type:Number,enum:[1,2,3],default:2},referencePoints:{type:[String],default:[]},seedKey:{type:String,unique:true,sparse:true}}, {timestamps:true});
+questionSchema.index({role:1,difficulty:1,category:1});
+module.exports=mongoose.model('Question',questionSchema);
