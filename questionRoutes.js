@@ -1,1 +1,0 @@
-const express=require('express');const {listQuestions,getQuestion,createQuestion}=require('../controllers/questionController');const router=express.Router();router.get('/',listQuestions);router.get('/:id',getQuestion);router.post('/',createQuestion);module.exports=router;
