@@ -1,1 +1,0 @@
-export default function Loading({label='Loading your data…'}){return <div className="loading-state"><span className="spinner"/><p>{label}</p></div>}
